@@ -1,0 +1,201 @@
+:root {
+    --bg-canvas: #fdf7f8;
+    --bg-surface: rgba(255, 255, 255, 0.84);
+    --bg-hero: radial-gradient(circle at top, #ffe6ee 0%, #f9e8f5 55%, #fdf7f8 100%);
+    --ink-primary: #3b2730;
+    --ink-muted: #7a5c68;
+    --accent: #c96b88;
+    --accent-hover: #b45674;
+    --accent-soft: #f7d6e0;
+    --border-hairline: rgba(201, 107, 136, 0.16);
+    --shadow-soft: 0 14px 34px -18px rgba(92, 46, 65, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 9%;
+    background: rgba(253, 247, 248, 0.8);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+header h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+}
+
+nav a {
+    position: relative;
+    text-decoration: none;
+    color: var(--ink-muted);
+    margin-left: 26px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1.5px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--ink-primary);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    text-align: center;
+    padding: 128px 24px 116px;
+    background: var(--bg-hero);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 20px auto 14px;
+    max-width: 16ch;
+}
+
+.hero h1 span {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #d87b97, #be5d7b);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px -10px rgba(190, 93, 123, 0.65);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(190, 93, 123, 0.78);
+}
+
+section:not(.hero) {
+    padding: 78px 9%;
+}
+
+section h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.cards div,
+.project {
+    background: var(--bg-surface);
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cards div:hover,
+.project:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201, 107, 136, 0.36);
+}
+
+.project {
+    margin-bottom: 18px;
+}
+
+footer {
+    text-align: center;
+    padding: 34px 20px;
+    background: #2f1f26;
+    color: #f6e7ec;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 6%;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero {
+        padding: 92px 20px 84px;
+    }
+
+    .hero h1 {
+        font-size: 2.15rem;
+    }
+}
